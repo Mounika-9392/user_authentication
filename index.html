@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Authentication System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.toggle{
+    text-align:center;
+    margin-top:15px;
+    color:#2563eb;
+    cursor:pointer;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="title">Sign In</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="authenticate()">Login</button>
+
+    <div class="toggle" onclick="toggleMode()">
+        Create New Account
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let signupMode = false;
+
+function toggleMode(){
+
+    signupMode = !signupMode;
+
+    document.getElementById("title").innerText =
+        signupMode ? "Sign Up" : "Sign In";
+
+    document.querySelector("button").innerText =
+        signupMode ? "Register" : "Login";
+
+    document.querySelector(".toggle").innerText =
+        signupMode ? "Already have an account?" :
+        "Create New Account";
+
+    document.getElementById("message").innerText = "";
+}
+
+function authenticate(){
+
+    const user =
+        document.getElementById("username").value;
+
+    const pass =
+        document.getElementById("password").value;
+
+    if(user === "" || pass === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("message").innerText =
+        signupMode ?
+        "Registration Successful ✓" :
+        "Login Successful ✓";
+}
+</script>
+
+</body>
+</html>
